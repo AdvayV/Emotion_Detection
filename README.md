@@ -1,38 +1,39 @@
-# Hinglish Emotion Detection
+# CodeMood
 
-**Live dashboard:** [Open CodeMood](https://emotiondetection-n9bahrqwabmosmiw6mymjv.streamlit.app/)
+[![Core tests](https://github.com/AdvayV/Emotion_Detection/actions/workflows/core-tests.yml/badge.svg)](https://github.com/AdvayV/Emotion_Detection/actions/workflows/core-tests.yml)
 
-A local Streamlit application for exploring sentiment and seven emotions in
-mixed-language phrases, with optional transformer checkpoints and local Qwen
-review. Training runs separately in a GPU notebook; the dashboard loads the
-resulting checkpoint for prediction.
+CodeMood is a Streamlit workbench for classifying seven emotions in Hindi-English
+and English-French code-mixed text. It supports batch prediction and compares
+compatible checkpoints on the same rows, with per-class metrics and checks for
+training-set overlap.
 
-## CodeMood dashboard
+[Try the hosted demo](https://emotiondetection-n9bahrqwabmosmiw6mymjv.streamlit.app/) · [Local setup](GET_STARTED.md) · [Manuscript and sources](docs/ieee_manuscript/README.md)
 
-The Streamlit interface uses a shared light theme, an indigo page header and a
-compact navigation sidebar. Emotion lab follows three steps: select a compatible
-model, enter a phrase, and inspect the prediction beside it. Context, optional
-Qwen review and experimental calibration are grouped under an expandable section.
-Each emotion keeps the same chart color, with labels and numeric scores alongside
-the color. Demo outputs remain explicitly marked.
+The hosted dashboard uses rule-based demonstration outputs. A fresh clone can
+run the same demo without model weights or an API key:
 
-Model comparison separates model selection, dataset selection and scoring
-safeguards, then presents per-model accuracy cards alongside the existing
-macro-F1 tables and aligned outputs. Overview provides working shortcuts to
-prediction, comparison and dataset exploration. The layout adapts to narrow
-screens; the sidebar can be reopened using Streamlit's navigation control.
+```sh
+python -m pip install -e ".[dashboard]"
+python -m streamlit run dashboard/app.py
+```
 
-Start it from the repository root with `python -m streamlit run dashboard/app.py`.
-See [dashboard design and verification](docs/DASHBOARD_DESIGN.md) for details.
+Open **Emotion lab**, choose **Demo lexical rules**, and enter a Hindi-English
+phrase like `Yaar, I am so happy today!` To try file input, use the
+[example CSV](data/demo/emotions/mixed_emotions_demo.csv). For trained inference,
+install the `model` extra and a compatible local checkpoint using the
+[Colab and checkpoint setup](GET_STARTED.md).
+
+The reported model comparisons use held-out synthetic examples. Accuracy on
+independently labelled human messages remains unmeasured. See the
+[comparison evidence](docs/evaluation/comparison_verification.json) for the
+sample counts and fingerprint.
 
 **Review documents:** [Documents for review](Documents%20for%20review/README.md).
 
 **Start here:** [Run, file evaluation and Colab instructions](GET_STARTED.md).
-The current emotion workspace supports Hindi-English and English-French, CSV/XLSX
-prediction and labelled-file scoring. The installed combined XLM-R checkpoint
-covers both language pairs while the original Hindi-English checkpoint remains
-available separately. The current training handoff covers all three encoders and a separate sarcasm task:
-[colab/project_training](colab/project_training/START_HERE.md).
+The combined XLM-R checkpoint covers both language pairs. For the separate
+Hindi-English checkpoint, other encoders, or the sarcasm task, follow the
+[Colab training guide](colab/README.md).
 
 See the [23 October review report](Documents%20for%20review/Review%20reports/23OctReview%20AdvayV%20KaavishG%20CD.docx)
 for the system map, saved synthetic results and evidence limits.
@@ -46,18 +47,15 @@ equations with a worked F1 example. See
 
 ## Current dashboard and evidence
 
-The emotion-first dashboard has eight workspaces. **Overview** derives readiness
-from `dashboard/readiness.py` across three encoder families and two language
-profiles. Four installed checkpoint directories represent three families: XLM-R
-and mBERT support Hindi-English and English-French; MuRIL supports Hindi-English
-only. Three-class sentiment remains a separate legacy task. Four module flows
-cover live prediction, matched comparison, Colab training and human review.
+The dashboard detects available checkpoints in `models/`. XLM-R and mBERT
+checkpoints trained for both language pairs can cover Hindi-English and
+English-French. The MuRIL checkpoint covers Hindi-English. Three-class sentiment
+has its own workspace alongside seven-emotion prediction, matched comparison,
+Colab training and human review.
 
-Training code, installed weights and effectiveness are distinct. Existing emotion
-weights are installed, but fusion, learned context and supervised sarcasm weights
-are not; there is no reinforcement learning. Accuracy on independently labelled
-human messages and any Qwen review gain remain unmeasured. The revised IEEE
-report contains 16 pages after the verified alignment revision.
+The recorded local experiments used trained emotion checkpoints. Advanced
+fusion, learned context and supervised sarcasm remain separate experiments.
+The effect of optional Qwen review remains unmeasured.
 
 A checkpoint with known unsupported `trained_language_pairs` is rejected for
 single, context and batch emotion prediction; `evaluate-emotions` preflights all
@@ -108,26 +106,17 @@ between MuRIL and the two bilingual models. See the
 [replay evidence](docs/evaluation/comparison_verification.json) for counts,
 paired mistakes, runtime settings and the dataset fingerprint.
 
-## Find the datasets and Colab files
+## Datasets and Colab
 
-Start with [the dataset guide](data/README.md). The current combined-language
-Colab package uses [multilingual_bootstrap_v1](data/training/multilingual_bootstrap_v1):
-20,000 synthetic rows (16,000 train, 2,000 validation, 2,000 test), split equally
-between Hindi-English and English-French. These are generated examples and need
-independent human evaluation.
+Use the [tracked demo files](data/README.md#demo-datasets) to explore the app.
+[Generate the synthetic corpora](data/training/README.md) to reproduce the
+training splits and audits. The bilingual bootstrap has 16,000 training,
+2,000 validation and 2,000 test rows. The earlier Hindi-English run used
+8,000 training, 1,000 validation and 1,000 test rows.
 
-The earlier Hindi-English working CSVs remain
-under [data/training/synthetic_hinglish_8000](data/training/synthetic_hinglish_8000).
-Use `train.csv` for the 8,000 training phrases, `validation.csv` for the 1,000
-validation phrases and `test.csv` for the 1,000 synthetic test phrases. The trainer
-uses `all_splits.csv`, whose split column keeps these roles separate.
-
-Colab uploads are under [colab](colab/README.md), trained weights are under
-`models/`, and the downloaded run reports are under
-`outputs/training/xlmr_synthetic_8000`. Small UI fixtures live under `data/demo`;
-they are separate from the training set. Historical working files and cleanup
-records are under `archives`; the latest organisation retained downloaded ZIPs,
-previews and caches without deletion.
+The [Colab guide](colab/README.md) shows how to build the training ZIP from a
+fresh checkout. Model weights and generated training artifacts are stored
+locally when you run the workflow.
 
 ## What works today
 
@@ -143,10 +132,8 @@ previews and caches without deletion.
 | Research workbench | Input/reviewer ablations, experimental calibration, blind review and versioned corrections, conversation traces, and the advanced GPU training handoff |
 | Model training | Colab jobs for combined-language XLM-R/mBERT, Hindi-English MuRIL and reviewed Hindi-English binary sarcasm; fixed splits, Drive recovery and inference export |
 
-The installed XLM-R, mBERT and MuRIL emotion checkpoints are trained weights;
-they are separate from the new advanced-fusion model. Synthetic and demo scores
-do not establish performance on real user messages. The advanced fusion notebook
-is available, but no advanced checkpoint has been trained or installed.
+The recorded XLM-R, mBERT and MuRIL results use trained emotion weights.
+The advanced fusion notebook is available for further training experiments.
 
 ## Current mBERT run and model review
 

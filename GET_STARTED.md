@@ -1,5 +1,17 @@
 # Run and train the multilingual emotion project
 
+For a fresh clone, start with the rule-based demo. Use Python 3.10 or newer
+and run from the repository root:
+
+```sh
+python -m pip install -e ".[dashboard]"
+python -m streamlit run dashboard/app.py
+```
+
+The trained-model steps below use a compatible checkpoint from a local export.
+[Generate the synthetic datasets](data/training/README.md) and follow the
+[Colab packaging steps](colab/README.md) if you are starting without an export.
+
 ## Open the application
 
 Run commands from the personal HinglishEmotionProject folder containing pyproject.toml.
@@ -78,8 +90,9 @@ train/validation/test file defaults to test rows only. Training overlap, missing
 classes, synthetic data and demo fallback are reported explicitly.
 
 Small upload examples are in data/templates. Existing test data is under
-data/training/synthetic_hinglish_8000/test.csv. The new combined bootstrap is
-data/training/multilingual_bootstrap_v1/test.csv. These are synthetic examples,
+`data/training/synthetic_hinglish_8000/test.csv`. The combined bootstrap test
+file is `data/training/multilingual_bootstrap_v1/test.csv`. Generate both from
+a fresh clone with the [dataset commands](data/training/README.md). These are synthetic examples,
 not independent proof of accuracy on natural messages.
 
 ## Score all installed emotion models together
@@ -157,7 +170,8 @@ In the sidebar, open **Research workbench** and select a section:
    as trained weights. Start with the [advanced guide](colab/advanced_training/START_HERE.md),
    upload [the Colab notebook](colab/advanced_training/TRAIN_ADVANCED.ipynb) or
    [Kaggle notebook](colab/advanced_training/TRAIN_ADVANCED_KAGGLE.ipynb), and attach
-   [the training package](colab/advanced_training/xlmr_advanced_training.zip).
+   the ZIP built with `python -m training.package_advanced --output work/colab-advanced`.
+   Generate the [bilingual dataset](data/training/README.md) before packaging.
    Its default synthetic run trains emotion and emoji fusion only; context and
    sarcasm heads require independently reviewed labels. The guide covers recovery,
    export and installation after a GPU run.

@@ -1,8 +1,15 @@
 # Files to upload to Google Colab
 
-**Current full workflow:** open [project_training/START_HERE.md](project_training/START_HERE.md).
-Upload [PROJECT_TRAINING.ipynb](project_training/PROJECT_TRAINING.ipynb), then
-[project_training.zip](project_training/project_training.zip) when prompted.
+Generate the bilingual dataset using [the dataset guide](../data/training/README.md).
+Then run from the project root:
+
+```sh
+python -m training.package_project --output work/colab-project
+```
+
+The command writes `PROJECT_TRAINING.ipynb` and `project_training.zip` to
+`work/colab-project`. Upload the notebook and provide the ZIP when prompted.
+Follow the [training guide](project_training/START_HERE.md).
 The same notebook offers combined-language XLM-R and mBERT, Hindi-English
 MuRIL, and a separate reviewed-data sarcasm job. Run one job per GPU session.
 All full training and resume state stays in your Google Drive. The final cell
@@ -16,8 +23,9 @@ the complete sequence and ../IMPLEMENTATION_STATUS.md for remaining experiments.
 
 The [advanced guide](advanced_training/START_HERE.md) covers both the
 [Colab notebook](advanced_training/TRAIN_ADVANCED.ipynb) and
-[Kaggle notebook](advanced_training/TRAIN_ADVANCED_KAGGLE.ipynb), plus the
-[training package](advanced_training/xlmr_advanced_training.zip). It trains a
+[Kaggle notebook](advanced_training/TRAIN_ADVANCED_KAGGLE.ipynb). Build the
+ZIP with `python -m training.package_advanced --output work/colab-advanced` after
+generating the bilingual dataset. It trains a
 learned emoji embedding and gate with XLM-R; it does not use hand-authored emoji
 sentiment scores. Training runs on the selected GPU service, not on the project
 laptop. The package contains source and data, but no trained fusion weights.
@@ -38,31 +46,18 @@ available. For the evidence snapshot and limits, see the
 The [xlmr_multilingual](xlmr_multilingual/START_HERE.md) folder remains an
 alternative XLM-R-only workflow with shared or separate language models.
 
-## Earlier Hindi-only experiment
+## Earlier Hindi-English experiment
 
-Use these two files for the current 8,000-phrase synthetic experiment:
+Generate the [Hindi-English dataset](../data/training/README.md) and build the
+original upload package from the project root:
 
-1. Open Colab and upload
-   **[colab_ready_8000/TRAIN_ON_COLAB.ipynb](colab_ready_8000/TRAIN_ON_COLAB.ipynb)**
-   as the notebook.
-2. Select a GPU runtime. Run the first cell and upload
-   **[colab_ready_8000.zip](colab_ready_8000.zip)** when prompted.
-
-The ZIP already contains the source and a snapshot of the dataset. You do not
-need to upload individual training, validation or test CSVs separately.
-See [START_HERE.md](colab_ready_8000/START_HERE.md) for the full sequence.
-
-The local working CSVs are under
-`../data/training/synthetic_hinglish_8000`. To refresh the upload after source
-changes, run this from the project root:
-
-```powershell
-python -m training.package_synthetic --overwrite
+```sh
+python -m training.package_synthetic --output-dir work/colab-hinglish
 ```
 
-The builder verifies the working dataset audit and copies the same partitions.
-An incomplete or inconsistent dataset stops packaging instead of being replaced.
-Generated labels remain experimental and need human evaluation.
+Open the generated `START_HERE.md` in `work/colab-hinglish` for the Colab steps.
+The builder checks the working dataset audit and keeps the same partitions.
+Generated labels remain experimental and need independent human evaluation.
 
 `research_source/emotion_cloud_source.zip` is a **different** source-only bundle
 for `../notebooks/train_emotion_pilot.ipynb`. That route still requires separately

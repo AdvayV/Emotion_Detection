@@ -1,5 +1,9 @@
 # Dataset guide
 
+For a fresh clone, use the [dataset generators](training/README.md). The
+large training CSVs are local outputs. The [demo datasets](#demo-datasets)
+and [format templates](templates/README.md) are included in Git.
+
 ## New two-language XLM-R bootstrap
 
 `training/multilingual_bootstrap_v1` contains the combined Hindi-English and
@@ -15,19 +19,19 @@ These are illustrative format examples; they are not the training corpus.
 
 ## Earlier Hindi-English XLM-R training dataset
 
-Open **[training/synthetic_hinglish_8000](training/synthetic_hinglish_8000)**.
-This is the working copy of the Hindi-English dataset used for the first XLM-R
-experiment. It contains seven labels: joy, sadness, anger, fear, surprise,
+Generate `training/synthetic_hinglish_8000` using the
+[commands above](training/README.md). The Hindi-English dataset used for the
+first XLM-R experiment has seven labels: joy, sadness, anger, fear, surprise,
 disgust and neutral.
 
 | File | Rows | Use |
 | --- | ---: | --- |
-| [train.csv](training/synthetic_hinglish_8000/train.csv) | 8,000 | Training examples that update weights |
-| [validation.csv](training/synthetic_hinglish_8000/validation.csv) | 1,000 | Checkpoint selection and validation |
-| [test.csv](training/synthetic_hinglish_8000/test.csv) | 1,000 | Synthetic test examples held out from training |
-| [all_splits.csv](training/synthetic_hinglish_8000/all_splits.csv) | 10,000 | Actual trainer input, with the fixed split column |
-| [DATASET_CARD.md](training/synthetic_hinglish_8000/DATASET_CARD.md) | — | Generation method and limitations |
-| [dataset_audit.json](training/synthetic_hinglish_8000/dataset_audit.json) | — | Counts, provenance and the CSV hash |
+| `train.csv` | 8,000 | Training examples that update weights |
+| `validation.csv` | 1,000 | Checkpoint selection and validation |
+| `test.csv` | 1,000 | Synthetic test examples held out from training |
+| `all_splits.csv` | 10,000 | Actual trainer input, with the fixed split column |
+| `DATASET_CARD.md` | — | Generation method and limitations |
+| `dataset_audit.json` | — | Counts, provenance and the CSV hash |
 
 **The labels are synthetic and have not been independently human-reviewed.**
 They enable an initial training experiment; its scores are not verified
