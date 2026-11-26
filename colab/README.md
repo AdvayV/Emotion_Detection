@@ -52,10 +52,11 @@ Generate the [Hindi-English dataset](../data/training/README.md) and build the
 original upload package from the project root:
 
 ```sh
-python -m training.package_synthetic --output-dir work/colab-hinglish
+python -m training.package_synthetic --output-dir work/colab_ready_8000
 ```
 
-Open the generated `START_HERE.md` in `work/colab-hinglish` for the Colab steps.
+Open `work/colab_ready_8000/START_HERE.md` for the Colab steps. The upload ZIP
+is `work/colab_ready_8000.zip`.
 The builder checks the working dataset audit and keeps the same partitions.
 Generated labels remain experimental and need independent human evaluation.
 
